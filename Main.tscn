@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cpryglrala5w3"]
+
+[ext_resource type="Script" uid="uid://b5fjl0sl8udup" path="res://racetrack_collision.gd" id="1_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://w8odpnnj2lg5" path="res://car.tscn" id="1_glv2v"]
+[ext_resource type="PackedScene" uid="uid://604mdkwafyn0" path="res://block.tscn" id="2_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://f5x8ow42ljju" path="res://low_poly_godot_racetrack.glb" id="3_r0du0"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_glv2v"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_uu6xs"]
+sky_material = SubResource("ProceduralSkyMaterial_glv2v")
+
+[sub_resource type="Environment" id="Environment_r0du0"]
+background_mode = 2
+sky = SubResource("Sky_uu6xs")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uu6xs"]
+albedo_color = Color(0.40373957, 0.5324324, 0.52425164, 0.9607843)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_cm0pq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fos0i"]
+
+[node name="Node3D" type="Node3D" unique_id=1393819141]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=502138353]
+environment = SubResource("Environment_r0du0")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1725263761]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Car" parent="." unique_id=270728685 instance=ExtResource("1_glv2v")]
+transform = Transform3D(0.36801526, 0, 0.92981976, 0, 1, 0, -0.92981976, 0, 0.36801526, 112.37341, -0.4504025, 10.549301)
+
+[node name="Floor" type="CSGBox3D" parent="." unique_id=739164606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -78.1954, -2.0704846, -35.735443)
+material_override = SubResource("StandardMaterial3D_uu6xs")
+use_collision = true
+size = Vector3(246.41014, 1, 305.27185)
+
+[node name="Block" parent="." unique_id=2014485690 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 0.86880034, 0.49516258, 0, -0.49516258, 0.86880034, 0.9283323, 3.1701398, 22.861378)
+size = Vector3(10.328613, 1, 23.170286)
+
+[node name="Block2" parent="." unique_id=759327082 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.328289, 8.66052, 47.973507)
+size = Vector3(10.790894, 1, 30.752502)
+
+[node name="Block3" parent="." unique_id=1229760804 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.17813, 8.652404, 66.80896)
+size = Vector3(25.617615, 1, 6.972168)
+
+[node name="Block4" parent="." unique_id=376152905 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(0.92394596, 0.3825231, 0, -0.3825231, 0.92394596, 0, 0, 0, 1, -26.828808, 11.646266, 66.73117)
+size = Vector3(16.945435, 1, 6.9558105)
+
+[node name="Block5" parent="." unique_id=868550626 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.467587, 14.855263, 59.99379)
+size = Vector3(12.027344, 1, 20.876099)
+
+[node name="Block6" parent="." unique_id=1886922046 instance=ExtResource("2_uu6xs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.212547, 14.946915, 41.702145)
+size = Vector3(6.3048477, 1, 15.650116)
+
+[node name="low_poly_godot_racetrack" parent="." unique_id=37080038 instance=ExtResource("3_r0du0")]
+transform = Transform3D(1, 0, 0, 0, 0.0061020036, 0.9999814, 0, -0.9999814, 0.0061020036, 135.29071, -1.0488853, -12.7217865)
+script = ExtResource("1_cm0pq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="low_poly_godot_racetrack" unique_id=304623884]
+physics_material_override = SubResource("PhysicsMaterial_cm0pq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="low_poly_godot_racetrack/StaticBody3D" unique_id=686105117]
+shape = SubResource("BoxShape3D_fos0i")

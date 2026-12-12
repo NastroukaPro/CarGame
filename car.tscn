@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://w8odpnnj2lg5"]
+
+[ext_resource type="Script" uid="uid://bodnddfydtij3" path="res://car.gd" id="1_7822p"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rxg2q"]
+size = Vector3(1, 0.39160156, 2.4521484)
+
+[sub_resource type="BoxMesh" id="BoxMesh_glv2v"]
+size = Vector3(1, 0.38110352, 2.4375)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glv2v"]
+albedo_color = Color(0.1875, 0.1875, 0.1875, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rxg2q"]
+top_radius = 0.37109375
+bottom_radius = 0.37109375
+height = 0.27441406
+
+[node name="Car" type="VehicleBody3D" unique_id=270728685]
+mass = 120.0
+continuous_cd = true
+script = ExtResource("1_7822p")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1141477719]
+shape = SubResource("BoxShape3D_rxg2q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=314993922]
+mesh = SubResource("BoxMesh_glv2v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=500413024]
+transform = Transform3D(-1, 1.776357e-15, -8.742278e-08, -2.276791e-08, 0.96549153, 0.2604346, 8.440595e-08, 0.2604346, -0.96549153, 2.3841858e-07, 2.1721053, -2.7289374)
+fov = 96.0
+
+[node name="VehicleWheel3D" type="VehicleWheel3D" parent="." unique_id=126901084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6756338, 0, 1.0565048)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 1.0
+wheel_radius = 0.38
+suspension_stiffness = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D" unique_id=1417046959]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_glv2v")
+mesh = SubResource("CylinderMesh_rxg2q")
+
+[node name="VehicleWheel3D2" type="VehicleWheel3D" parent="." unique_id=1850224786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64043903, 0, 1.0565048)
+use_as_traction = true
+use_as_steering = true
+wheel_roll_influence = 1.0
+wheel_radius = 0.38
+suspension_stiffness = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D2" unique_id=78672217]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_glv2v")
+mesh = SubResource("CylinderMesh_rxg2q")
+
+[node name="VehicleWheel3D3" type="VehicleWheel3D" parent="." unique_id=1290512618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6756338, 0, -0.9342238)
+use_as_traction = true
+wheel_roll_influence = 1.0
+wheel_radius = 0.38
+suspension_stiffness = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D3" unique_id=1831608228]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_glv2v")
+mesh = SubResource("CylinderMesh_rxg2q")
+
+[node name="VehicleWheel3D4" type="VehicleWheel3D" parent="." unique_id=2128192891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64043903, 0, -0.9342238)
+use_as_traction = true
+wheel_roll_influence = 1.0
+wheel_radius = 0.38
+suspension_stiffness = 100.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VehicleWheel3D4" unique_id=1450483911]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_glv2v")
+mesh = SubResource("CylinderMesh_rxg2q")
